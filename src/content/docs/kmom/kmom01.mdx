@@ -69,10 +69,30 @@ git clone git@github.com:användarenamn/webapp-lager.git
 
 Gå nu till sidan https://github.com/användarenamn/webapp-lager/actions och godkänn att Actions kan köras genom att klicka på stora gröna knappen: "I understand my workflows, go ahead and run them". Dessa workflows används för att köra tester, validering, driftsättning och rättning.
 
+Gå sedan till **Settings > Pages** i din fork och välj "GitHub Actions" under Source, se bilden i avsnittet [Driftsättning i övningen Web Components](/kunskap/web-components#driftsättning). Gör du inte detta blir kontrollen "Deploy static content to Pages" röd vid varje push.
+
 Avsluta veckans uppstart med att skapa en `branch` för att jobba med kmom01 genom följande kommando.
 
 ```shell
 git checkout -b kmom01
+```
+
+### Så ser det ut när allt fungerar
+
+Efter din första `git push` av en branch (och när du har gjort en Pull Request) ska alla kontroller längst ner i Pull Requesten vara gröna: lintning (`Node.js CI`) och driftsättning (`Deploy static content to Pages`). Är "Deploy static content to Pages" röd, gå tillbaka till steget ovan om GitHub Pages. Är lintningen röd, kör `npm test` lokalt och rätta felen som skrivs ut.
+
+### Uppdatera din fork
+
+Om vi under kursens gång ändrar i [dbwebb-webapp/webapp-lager](https://github.com/dbwebb-webapp/webapp-lager) når ändringarna inte din fork automatiskt. Så här hämtar du dem:
+
+1. Gå till din fork på GitHub och klicka på "Sync fork" och sedan "Update branch".
+1. Hämta ändringarna till din dator och för in dem i din kmom-branch:
+
+```shell
+git checkout main
+git pull
+git checkout kmom01   # byt ut mot den branch du jobbar i
+git merge main
 ```
 
 

@@ -175,7 +175,7 @@ Vi skapar sedan en `getter`-metod i klassen returnerar en array med de attribut 
 ```javascript
 export default class LagerTitle extends HTMLElement {
   constructor() {
-    super();
+    super()
 
     this.name = "Andreas"
   }
@@ -210,7 +210,7 @@ export default class LagerTitle extends HTMLElement {
   // attribute change
   attributeChangedCallback(property, oldValue, newValue) {
     if (oldValue === newValue) {
-        return
+      return
     }
 
     this[property] = newValue
@@ -372,7 +372,7 @@ export default class ProductList extends HTMLElement {
 
   render() {
     const list = this.products.map((product) => {
-        return `<single-product product='${JSON.stringify(product)}'>
+      return `<single-product product='${JSON.stringify(product)}'>
                     </single-product>`
     }).join("")
 

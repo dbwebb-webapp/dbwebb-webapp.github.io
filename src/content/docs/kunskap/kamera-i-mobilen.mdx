@@ -21,14 +21,14 @@ Vi börjar med att skapa en komponent `CameraComponent` i filen `src/components/
 
 ```javascript
 export default class CameraComponent extends HTMLElement {
-    constructor() {
-        super()
+  constructor() {
+    super()
 
-        this.photoData = ""
-    }
+    this.photoData = ""
+  }
 
-    connectedCallback() {
-        this.innerHTML = `
+  connectedCallback() {
+    this.innerHTML = `
         <div class="camera">
             <video id="video">Video stream not available.</video>
             <button id="startbutton">Take photo</button>
@@ -37,8 +37,8 @@ export default class CameraComponent extends HTMLElement {
         <canvas id="canvas"></canvas>
         `
 
-        this.startup()
-    }
+    this.startup()
+  }
 }
 ```
 

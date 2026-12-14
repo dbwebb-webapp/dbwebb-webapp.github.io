@@ -204,7 +204,7 @@ this.allRoutes = {
     name: "Ny inleverans",
     hidden: true,
   },
-};
+}
 ```
 
 Som vi ser ovan har jag en `deliveries` route som visar upp alla inleveranser, ett smart sätt att skapa den är att utgå från lagersaldo vyn som fanns i repot sedan innan. Det borde vara ganska så snarlik information som bör finnas i den. Sedan har jag en `deliveries-form` route, här har jag valt att lägga ett attribut `hidden` som gör att den döljs i menyn. Det börjar bli mycket där och jag bara vill att det ska gå att komma åt från `deliveries` routen.
@@ -214,10 +214,10 @@ I `Navigation` klassen har jag valt att implementera det på följande sätt.
 ```javascript
 for (let path in routes) {
   if (routes[path].hidden) {
-    continue;
+    continue
   }
 
-  navigationLinks += `<a href='#${path}'>${routes[path].name}</a>`;
+  navigationLinks += `<a href='#${path}'>${routes[path].name}</a>`
 }
 ```
 
@@ -228,43 +228,43 @@ for (let path in routes) {
 Då vi vill kunna visa upp alla produkter i en dropdown-lista börjar vi med att hämta produkterna. Då vi vill hålla koden **DRY** har jag valt att skapa en `products`-modell i en katalog `models`.
 
 ```javascript
-import { apiKey, baseURL } from "../utils.js";
+import { apiKey, baseURL } from "../utils.js"
 
 const products = {
   getProducts: async function getProducts() {
-    const response = await fetch(`${baseURL}/products?api_key=${apiKey}`);
-    const result = await response.json();
+    const response = await fetch(`${baseURL}/products?api_key=${apiKey}`)
+    const result = await response.json()
 
-    return result.data;
+    return result.data
   },
-};
+}
 
-export default products;
+export default products
 ```
 
 Vi kan nu i `delivery-form` hämta alla produkter i `connectedCallback` och sedan anropa funktionen `render` för att rendera ut formuläret. Vi skapar även två stycken instansvariabler. En array för att hålla produkterna och ett objekt för att hålla data om den inleverans som vi skapar i formuläret.
 
 ```javascript
-import productsModel from "../models/products.js";
-import deliveriesModel from "../models/deliveries.js";
+import productsModel from "../models/products.js"
+import deliveriesModel from "../models/deliveries.js"
 
 export default class DeliveryForm extends HTMLElement {
   constructor() {
-    super();
+    super()
 
-    this.products = [];
-    this.delivery = {};
+    this.products = []
+    this.delivery = {}
   }
 
   // connect component
   async connectedCallback() {
-    this.products = await productsModel.getProducts();
+    this.products = await productsModel.getProducts()
 
-    this.render();
+    this.render()
   }
 
   render() {
-    this.innerHTML = `formulär`;
+    this.innerHTML = `formulär`
   }
 }
 ```
@@ -272,40 +272,40 @@ export default class DeliveryForm extends HTMLElement {
 Vi skapar sedan ett `form`-element som kommer innehålla formuläret. Och kopplar en `EventListener` till `submit`-eventet på formuläret. För att vi ska kunna göra en `submit` skapar vi även en knapp som vi lägger till i formuläret och formuläret läggs sedan till som barn till `this`. Viktigt i `EventListener`-callbacken att använda sig av `event.preventDefault()` för att inte sidan ska laddas om och formuläret skickas. Vi kommer istället vela ta hand om det med hjälp av JavaScript.
 
 ```javascript
-import productsModel from "../models/products.js";
-import deliveriesModel from "../models/deliveries.js";
+import productsModel from "../models/products.js"
+import deliveriesModel from "../models/deliveries.js"
 
 export default class DeliveryForm extends HTMLElement {
   constructor() {
-    super();
+    super()
 
-    this.products = [];
-    this.delivery = {};
+    this.products = []
+    this.delivery = {}
   }
 
   // connect component
   async connectedCallback() {
-    this.products = await productsModel.getProducts();
+    this.products = await productsModel.getProducts()
 
-    this.render();
+    this.render()
   }
 
   render() {
-    let form = document.createElement("form");
+    let form = document.createElement("form")
 
     form.addEventListener("submit", (event) => {
-      event.preventDefault();
-    });
+      event.preventDefault()
+    })
 
-    let submitButton = document.createElement("input");
+    let submitButton = document.createElement("input")
 
-    submitButton.setAttribute("type", "submit");
-    submitButton.setAttribute("value", "Skapa inleverans");
-    submitButton.classList.add("button", "green-button");
+    submitButton.setAttribute("type", "submit")
+    submitButton.setAttribute("value", "Skapa inleverans")
+    submitButton.classList.add("button", "green-button")
 
-    form.appendChild(submitButton);
+    form.appendChild(submitButton)
 
-    this.appendChild(form);
+    this.appendChild(form)
   }
 }
 ```
@@ -360,9 +360,9 @@ Vi använder oss av [Spread Operator](https://developer.mozilla.org/en-US/docs/W
 let person = {
   name: "Emil",
   age: 35,
-};
+}
 
-let concatenatedPerson = { ...person, lastName: "Folino" };
+let concatenatedPerson = { ...person, lastName: "Folino" }
 
 // concatenatedPerson: {name: "Emil", age: 35, lastName: "Folino"}
 ```

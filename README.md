@@ -1,49 +1,45 @@
-# Starlight Starter Kit: Basics
+# dbwebb-webapp.github.io
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Kurswebbplatsen för **WEBAPP** (Webbapplikationer för mobila enheter, DV1706, BTH): https://dbwebb-webapp.github.io
 
-```
-npm create astro@latest -- --template starlight
-```
+Byggd med [Astro](https://astro.build) och [Starlight](https://starlight.astro.build). Allt kursinnehåll är skrivet på svenska i `.mdx`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+## Struktur
 
 ```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+src/content/docs/
+├── index.mdx          Kursöversikt, betygsättning, Ladok
+├── kmom/              kmom01-kmom06 och kmom10 (kmom07-09 finns inte)
+├── kunskap/           Artiklar och övningar som kursmomenten länkar till
+└── uppgift/           Uppgiften "Lager appen" del 1-6
+src/assets/            Bilder som används i artiklarna
+public/                Statiska filer (favicon, bilder för PR-mallen i webapp-lager)
+astro.config.mjs       Sidomenyn här styr ordningen på kursmomenten
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+## Kommandon
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+Kräver Node 22.12 eller senare.
 
-Static assets, like favicons, can be placed in the `public/` directory.
+| Kommando          | Gör                                      |
+| :---------------- | :--------------------------------------- |
+| `npm install`     | Installerar beroenden                    |
+| `npm run dev`     | Startar lokal utvecklingsserver          |
+| `npm run build`   | Bygger sidan till `./dist/`              |
+| `npm run preview` | Förhandsgranskar bygget                  |
 
-## 🧞 Commands
+Om `sharp` försöker bygga från källkod (systemets libvips): `SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install`.
 
-All commands are run from the root of the project, from a terminal:
+## Publicering
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Varje push till `main` bygger och publicerar sidan med GitHub Actions (`.github/workflows/deploy.yml`, GitHub Pages).
 
-## 👀 Want to learn more?
+## Lägga till ett kursmoment
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+1. Skapa `src/content/docs/kmom/kmomNN.mdx`.
+1. Lägg till `'kmom/kmomNN'` i sidomenyn i `astro.config.mjs`.
+1. Lägg till ett kort på `index.mdx`.
+
+## Kodexempel
+
+Kodexempel i artiklarna ska klara lintningen i startrepot [webapp-lager](https://github.com/dbwebb-webapp/webapp-lager): inga semikolon och två blanksteg som indrag.

@@ -57,29 +57,29 @@ export default {
   base: '/webapp-lager-videos/',
   plugins: [
     VitePWA({
-        manifest: {
-            name: "Infinity Warehouses",
-            short_name: "Infinity",
-            description: "Warehouse admin app for Infinity Warehouses",
-            icons: [
-                {
-                  src: '/webapp-lager-videos/icons/infinity_512.webp',
-                  sizes: '512x512',
-                  type: 'image/webp'
-                },
-                {
-                  src: '/webapp-lager-videos/icons/infinity_192.webp',
-                  sizes: '192x192',
-                  type: 'image/webp'
-                },
-            ],
-            background_color: "#ff69b4",
-            display: "standalone",
-            theme_color: "#ff69b4",
-        },
-        devOptions: {
-            enabled: true
-        }
+      manifest: {
+        name: "Infinity Warehouses",
+        short_name: "Infinity",
+        description: "Warehouse admin app for Infinity Warehouses",
+        icons: [
+          {
+            src: '/webapp-lager-videos/icons/infinity_512.webp',
+            sizes: '512x512',
+            type: 'image/webp'
+          },
+          {
+            src: '/webapp-lager-videos/icons/infinity_192.webp',
+            sizes: '192x192',
+            type: 'image/webp'
+          },
+        ],
+        background_color: "#ff69b4",
+        display: "standalone",
+        theme_color: "#ff69b4",
+      },
+      devOptions: {
+        enabled: true
+      }
     })
   ]
 }
@@ -108,16 +108,16 @@ export default {
   base: '/webapp-lager-videos/',
   plugins: [
     VitePWA({
-        manifest: {
-            name: "Infinity Warehouses",
-            // förkortad för läsbarhet
-        },
-        devOptions: {
-            enabled: true
-        },
-        workbox: {
-          globPatterns: ["**/*.{js,css,html}"],
-        },
+      manifest: {
+        name: "Infinity Warehouses",
+        // förkortad för läsbarhet
+      },
+      devOptions: {
+        enabled: true
+      },
+      workbox: {
+        globPatterns: ["**/*.{js,css,html}"],
+      },
     })
   ]
 }
@@ -134,30 +134,30 @@ export default {
   base: '/webapp-lager-videos/',
   plugins: [
     VitePWA({
-        manifest: {
-            name: "Infinity Warehouses",
-            // förkortad för läsbarhet
-        },
-        devOptions: {
-            enabled: true
-        },
-        workbox: {
-          globPatterns: ["**/*.{js,css,html}"],
+      manifest: {
+        name: "Infinity Warehouses",
+        // förkortad för läsbarhet
+      },
+      devOptions: {
+        enabled: true
+      },
+      workbox: {
+        globPatterns: ["**/*.{js,css,html}"],
 
-          runtimeCaching: [{
-              urlPattern: ({ url }) => {
-                  return url.hostname === "lager.emilfolino.se"
-              },
-              handler: "CacheFirst",
-              options: {
-                  cacheName: "api-cache",
-                  cacheableResponse: {
-                      statuses: [0, 200]
-                  }
-              }
-          }]
-        },
-        registerType: 'autoUpdate'
+        runtimeCaching: [{
+          urlPattern: ({ url }) => {
+            return url.hostname === "lager.emilfolino.se"
+          },
+          handler: "CacheFirst",
+          options: {
+            cacheName: "api-cache",
+            cacheableResponse: {
+              statuses: [0, 200]
+            }
+          }
+        }]
+      },
+      registerType: 'autoUpdate'
     })
   ]
 }
