@@ -13,6 +13,11 @@ revision:
 
 
 import { YouTube } from 'astro-embed';
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Kursmaterialet är under utveckling">
+Kursmaterialet för detta kursmoment är under utveckling inför kursstarten. Börja inte arbeta med innehållet i kursmomentet förrän denna ruta är borttagen.
+</Aside>
 
 
 Vi fortsätter med Lager appen och lägger till en funktion för att skapa fakturor utifrån en order. Alla ska inte kunna skapa fakturor så innan vi skapar faktura funktionen skapar vi inloggning och tittar på JSON Web Tokens för autentisering. När man skapar en faktura är det bra att ha snygga och responsiva tabeller, så det ska vi självklart fixa till
