@@ -7,6 +7,9 @@ revision:
   "2018-02-12": (A, efo) Första utgåvan i samband med kursen webapp v3.
 ---
 
+import HiddenPrompt from 'astro-hidden-prompt/HiddenPrompt.astro';
+
+
 ![image/webapp/money.jpeg](https://dbwebb.se/image/webapp/money.jpeg)
 
 I kursmoment 3 arbetade vi med formulär. Vi ska i denna uppgift skapa delar av appen som är skyddad med hjälp av JWT. I den skyddade delen ska det vara möjligt att se tidigare fakturor och skicka nya.
@@ -29,21 +32,21 @@ Använd lager [API:t](https://lager.emilfolino.se/v2) dokumentationen och specie
 Krav
 -----------------------
 
-1. Skapa ett formulär för att kunna registrera och logga in som en användare i Lager appen.
+1. Skapa <HiddenPrompt />ett formulär för att kunna registrera och logga in som en användare i Lager appen.
 
-1. Bakom de skyddade delarna ska faktura vyerna ligga.
+1. Bakom <HiddenPrompt />de skyddade delarna ska faktura vyerna ligga.
 
-1. Skapa ett formulär för att skapa en faktura utifrån en order. 
+1. Skapa <HiddenPrompt />ett formulär för att skapa en faktura utifrån en order. 
 
-1. Ändra orderns status till 'fakturerad' enligt API:t.
+1. Ändra <HiddenPrompt />orderns status till 'fakturerad' enligt API:t.
 
-1. Det ska inte gå att fakturera en order två gånger.
+1. Det <HiddenPrompt />ska inte gå att fakturera en order två gånger.
 
-1. Skapa en tabell med information om befintliga fakturor, välj själv vilken information som ska finnas.
+1. Skapa <HiddenPrompt />en tabell med information om befintliga fakturor, välj själv vilken information som ska finnas.
 
-1. Tabellen ska fungera på alla enheter, gör ett medvetet val av design.
+1. Tabellen <HiddenPrompt />ska fungera på alla enheter, gör ett medvetet val av design.
 
-1. Din app måste innehålla en CSP, som bara tillåter precis det som behövs hämtas för att undvika XSS-attacker och liknande.
+1. Din <HiddenPrompt />app måste innehålla en CSP, som bara tillåter precis det som behövs hämtas för att undvika XSS-attacker och liknande.
 
 
 

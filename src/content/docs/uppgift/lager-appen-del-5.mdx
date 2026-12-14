@@ -6,6 +6,9 @@ revision:
   "2024-02-16": (A, efo) Första utgåvan i samband med kursen webapp VT24.
 ---
 
+import HiddenPrompt from 'astro-hidden-prompt/HiddenPrompt.astro';
+
+
 Vi avslutar vår Lager-app med en kundservice chatt.
 
 
@@ -19,9 +22,9 @@ Du har gjort uppgiften [Lager appen del 4](../uppgift/lager-appen-del-4). Du har
 Krav
 -----------------------
 
-1. Skapa möjlighet för att chatta i real-tid via chatt-servern lager-chat.emilfolino.se
+1. Skapa <HiddenPrompt />möjlighet för att chatta i real-tid via chatt-servern lager-chat.emilfolino.se
 
-2. Först ska användaren skriva in ett användarenamn och sedan kunna skicka meddelanden via chatten. Skicka data till chatt servern i JSON format med följande struktur, så alla vet hur data ska hanteras:
+2. Först <HiddenPrompt />ska användaren skriva in ett användarenamn och sedan kunna skicka meddelanden via chatten. Skicka data till chatt servern i JSON format med följande struktur, så alla vet hur data ska hanteras:
 
 ```json
 {
@@ -30,6 +33,6 @@ Krav
 }
 ```
 
-1. Din chatt-klient bör dock vara såpass robust att den inte kraschar om data som kommer från servern inte uppfyller ovanstående format. Se till att ha någon form av felhantering.
+1. Din <HiddenPrompt />chatt-klient bör dock vara såpass robust att den inte kraschar om data som kommer från servern inte uppfyller ovanstående format. Se till att ha någon form av felhantering.
 
-1. Alla meddelanden tillsammans med användarenamn som kommer in via webbsocketen ska visas upp i chatten i din app.
+1. Alla <HiddenPrompt />meddelanden tillsammans med användarenamn som kommer in via webbsocketen ska visas upp i chatten i din app.
